@@ -16,7 +16,7 @@ async function loadPlusOne() {
     "&lang=" + encodeURIComponent("kr") + "&units=metric";
   try {
     const data = await fetchJSON(url); // 2 불러오기
-    console.log(data); // 3 응답 경로 찾기
+    // console.log(data); // 3 응답 경로 찾기
     const items = data.weather; // 3 응답 경로
     if(!items || items.length === 0) {
       setState(result, "empty", "찾은 결과가 없습니다.");
