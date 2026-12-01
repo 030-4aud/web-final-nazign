@@ -39,7 +39,7 @@ function renderBoxOffice(movies) {
   if (movies.length === 0) {
     setState(list, "empty", "어제 박스오피스 자료가 없습니다.");
   }
-  // TODO 필수 6: TMDB 영화 포스터 매칭을 만들어 여기서 부르기(파일 끝의 4단계 주석)
+  matchPosters(movies); // 필수 6: 영화마다 TMDB 여오하 포스터 매칭(파일 끝의 함수)
 }
 
 // formatNumber : 숫자(글자도 됨) ⇒ 천 단위 쉼표 글자(#2, #3과 같음)
@@ -62,8 +62,38 @@ function changeText(m) {
   return "-";
 }
 
+// findPoster : 박스오피스 영화 한 편 ⇒ tmdb 포스터 경로(못 찾으면 null)
+async function findPoster(m) {
+  try {
+    // 1. 찾기: 영화명으로 TMDB를 검색
+    const data = await fetchJSON(tmdbUrl("search/movie", { query: m.movieNm }));
+    // 2. 고르기: , 3. 확인 결과를 앞에서부터 보며 개봉연도가 같은 영화를 고름
+    for (const r of data.results) {
+      const date = r.release_date || ""; // 개봉일이 없으면 빈 글자(toMovie와 같음)
+      if (date.slice(0, 4) === m.openDt.slice(0, 4)) {
+        return r.poster_path || null; // 그 영화의 포스터 경로 (없으면 null)
+      }
+    }
+    return null; // 0건이거나 연도가 같은 영화가 없음
+  } catch (err) {
+    return null; // 검색 오류도 못 찾은 것으로
+  }
+}
+
+// matchPosters : 박스오피스 배열 ⇒ 영화마다 포스터를 찾아 표지 칸에 넣음(반환값 없음)
+async function matchPosters(movies) {
+  const boxes = document.querySelectorAll(".bo-poster"); // 표지 칸(movies와 같은 순서)
+  let i = 0;
+  for (const m of movies) {
+    const poster = await findPoster(m); // 4. 넣기: 못 찾으면 대체 표지 그대로
+    if (poster !== null) {
+      boxes[i].innerHTML = `<img class="poster" src="${posterUrl(poster, "w342")}" alt="${escapeHTML(m.movieNm)} 포스터">`;
+    }
+    i++;
+  }
+}
 /* TMDB 영화 포스터 매칭(필수 6, 여러분이 만듭니다): 영화마다 4단계
-   1. 찾기: 영화명으로 TMDB를 검색합니다. fetchJSON(tmdbUrl("search/movie", { query: m.movieNm }))
+   // 1. 찾기: 영화명으로 TMDB를 검색합니다. fetchJSON(tmdbUrl("search/movie", { query: m.movieNm }))
    2. 고르기: 응답 data.results의 첫 결과에서 poster_path를 꺼냅니다.
    3. 확인: 개봉 연도가 같은지 봅니다(m.openDt.slice(0, 4)와 release_date.slice(0, 4)). 다르면 다음 결과를 보거나 포기합니다.
    4. 넣기: 찾으면 그 영화의 .bo-poster 안을 <img class="poster" src="posterUrl(poster_path, "w342")">로 바꾸고,
