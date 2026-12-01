@@ -23,7 +23,7 @@ async function loadPlusOne() {
       return;
     }
     setState(result, "done", ""); // 4 화면에 넣기
-    result.innerHTML = "<ul>" + `<li>도시: ${escapeHTML(data.name)}</li>` + items.map(s => `<li>${escapeHTML(s.description)}</li>`).join("") + `<li>현재 기온: ${escapeHTML(data.main.temp)}°C</li>` + `<li>체감 기온: ${escapeHTML(data.main.feels_like)}°C</li>` + `<li>풍속: ${escapeHTML(data.wind.speed)} m/s</li>` + "</ul>";
+    result.innerHTML = "<ul>" + `<li>도시: ${escapeHTML(data.name)}</li>` + items.map(s => `<li>${escapeHTML(s.description)}</li>`).join("") + `<li>현재 기온: ${escapeHTML(String(data.main.temp))}°C</li>` + `<li>체감 기온: ${escapeHTML(String(data.main.feels_like))}°C</li>` + `<li>풍속: ${escapeHTML(String(data.wind.speed))} m/s</li>` + "</ul>";
   } catch (err) {
     setState(result, "error", "불러오지 못했습니다(" + err.message + ")");  
   }
