@@ -19,9 +19,11 @@
     <section>
       <h2>출처와 라이선스</h2>
       <p>이 사이트는 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다.
-        This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-      <p>포스터와 영화 정보: TMDB (https://www.themoviedb.org)</p>
-      <p>박스오피스 데이터: 영화진흥위원회 영화관입장권통합전산망(KOBIS)</p>
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      이 사이트는 KOBIS API를 사용하지만 KOBIS의 보증이나 인증을 받지 않았습니다.
+        This product uses the KOBIS API but is not endorsed or certified by KOBIS.</p>
+      <p>포스터와 영화 정보: TMDB (https://www.themoviedb.org),  </p>
+      <p>박스오피스 데이터: 영화진흥위원회 영화관입장권통합전산망(KOBIS) (https://www.kobis.or.kr)</p>
       <!-- 쓸 것: TMDB 고지 문구(#1 푸터의 문구)와 TMDB 주소(https://www.themoviedb.org),
            KOBIS(영화진흥위원회 영화관입장권 통합전산망)의 이름과 주소,
            내 플러스원 API와 PR로 받은 동료 페이지 API의 이름, 제공기관, 이용 조건(라이선스),
@@ -67,12 +69,23 @@
 
     <section>
       <h2>입력값의 행방</h2>
+      <ul>
+        <li>영화 검색어: 검색창에 입력한 값은 TMDB 요청 주소(<code>search/movie</code>)에 담겨 TMDB로 전송되며, 이 사이트 서버에는 저장되지 않습니다.</li>
+        <li>박스오피스: 어제 날짜(<code>yesterday()</code>) 값만 KOBIS API 요청에 사용되어 KOBIS로 전송됩니다.</li>
+        <li>영화 상세: 주소의 <code>id</code> 값으로 TMDB 상세 API(<code>movie/{id}</code>)를 호출합니다.</li>
+        <li>플러스원 및 동료 페이지: 입력하는 값([예: 지역, 키워드, 선택 값 등])은 각각 [플러스원 API 이름] 및 [동료 페이지 API 이름] 요청 주소/파라미터로 전송됩니다.</li>
+      </ul>
+
       <!-- 쓸 것: 사용자가 입력한 값이 어디로 가는지. 문장 예: 검색어는 TMDB 요청 주소에 담겨 TMDB로 가고 이 사이트에는 저장되지 않음.
            박스오피스는 어제 날짜만 KOBIS로 보냄. 플러스원과 동료 페이지에 입력하는 값(예: 지역, 음식 이름)이 어느 API로 가는지도 적습니다 -->
     </section>
 
     <section>
       <h2>저장값 지우는 법</h2>
+      <ul>
+        <li>찜 목록: 사용자가 누른 찜 정보는 이 브라우저의 <code>localStorage</code>(<code>final-liked</code>)에만 저장되며, 보드 화면의 <strong>찜 모두 지우기</strong> 버튼이나 브라우저 사이트 데이터(로컬 스토리지) 삭제로 지울 수 있습니다.</li>
+      </ul>
+
       <!-- 쓸 것: 이 사이트가 브라우저에 저장하는 값과 지우는 법. 문장 예: 찜은 이 브라우저의 localStorage(final-liked)에만 있고 찜 모두 지우기로 지움.
            동료 페이지가 저장하는 값이 있으면 그 페이지의 README를 보고 함께 적습니다 -->
     </section>
