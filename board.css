@@ -49,3 +49,10 @@
     font-size: 0.85rem;
     font-weight: 700;
   }
+
+  .card.hot .badge { background: var(--accent); color: var(--surface); }
+
+
+
+.like { border: none; background: none; font-size: 1.4rem; color: #bbb; cursor: pointer;}
+.like.liked { color: crimson; }
