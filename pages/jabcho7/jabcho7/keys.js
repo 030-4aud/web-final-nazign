@@ -1,3 +1,0 @@
-const KEYS = {
-  GEOAPIFY_KEY: "9b8b5b1738a04b02a662fa0a98f6658e",
-};
